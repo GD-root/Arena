@@ -1,43 +1,16 @@
 {
-  "name": "Shadowboxing",
-  "short_name": "Shadowboxing",
-  "description": "Shadowboxing: boxe de sombra diário em três níveis, com cronômetro guiado por voz e boneco animado.",
-  "lang": "pt-BR",
+  "name": "Arena",
+  "short_name": "Arena",
+  "description": "Boxe de sombra e academia: escolha o seu treino.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#14110f",
-  "theme_color": "#14110f",
-  "categories": [
-    "health",
-    "fitness",
-    "sports"
-  ],
+  "background_color": "#0f1311",
+  "theme_color": "#0f1311",
+  "lang": "pt-BR",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

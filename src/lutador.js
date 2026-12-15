@@ -30,7 +30,11 @@ export function lutadorSVG(p, front = false, c = CORES.lutador, capacete = true)
   if (front) {
     s += `<ellipse cx="${F1(hx)}" cy="${F1(hy + 1.5)}" rx="7.5" ry="8.5" fill="${c.pele}"/><circle cx="${F1(hx - 3)}" cy="${F1(hy)}" r="1.4" fill="#1a0e06"/><circle cx="${F1(hx + 3)}" cy="${F1(hy)}" r="1.4" fill="#1a0e06"/>`;
   } else {
-    s += `<ellipse cx="${F1(hx + 4.5)}" cy="${F1(hy + 1.5)}" rx="6.6" ry="8" fill="${c.pele}"/><circle cx="${F1(hx + 8)}" cy="${F1(hy - .5)}" r="1.4" fill="#1a0e06"/>`;
+    /* o rosto aponta para a frente do tronco: de pé olha para a direita, deitado olha para cima */
+    const f = p.f || [1, 0], up = [f[1], -f[0]];
+    const fc = [hx + f[0] * 4.5 - up[0] * 1.5, hy + f[1] * 4.5 - up[1] * 1.5], ol = [hx + f[0] * 8 + up[0] * .5, hy + f[1] * 8 + up[1] * .5];
+    const ang = Math.atan2(f[1], f[0]) * 180 / Math.PI;
+    s += `<ellipse cx="${F1(fc[0])}" cy="${F1(fc[1])}" rx="6.6" ry="8" fill="${c.pele}" transform="rotate(${F1(ang)} ${F1(fc[0])} ${F1(fc[1])})"/><circle cx="${F1(ol[0])}" cy="${F1(ol[1])}" r="1.4" fill="#1a0e06"/>`;
     if (capacete) s += `<path d="M${F1(hx - 2)} ${F1(hy - 8)}q8 -3 12 3" fill="none" stroke="${c.faixa}" stroke-width="1.6"/>`;
   }
   s += L(p.ls, p.le, 10, k) + L(p.le, p.lh, 9, k) + L(p.ls, p.le, 8, c.pele) + L(p.le, p.lh, 7, c.pele) + luva(p.lh, c.luva);

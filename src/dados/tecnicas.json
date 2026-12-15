@@ -248,6 +248,15 @@
     "erro": "Girar com o peso no pé que está se mexendo.",
     "nivel": "avancado",
     "musculos": "Panturrilha e quadríceps da perna de trás, glúteos e core."
+   },
+   {
+    "id": "clinch",
+    "num": "",
+    "nome": "Clinch",
+    "desc": "Quando o adversário encurta, chegue junto e prenda os braços dele por dentro, cabeça colada ao lado da dele. Segure um ou dois segundos, empurre com o peito e saia em ângulo, já pronto para bater.",
+    "erro": "Ficar parado no clinch ou sair andando para trás em linha reta.",
+    "nivel": "intermediario",
+    "musculos": "Dorsais, bíceps e core, que seguram e empurram o adversário, e pernas, que dão a base."
    }
   ]
  },

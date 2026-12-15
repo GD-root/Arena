@@ -56,9 +56,9 @@ export function pick(F,lv,c,m=0){
 }
 /* Sprint: golpes rápidos no fim dos rounds. As chamadas ficam mais longas a cada nível */
 export const SPRINT={
-  basico:{calls:["1-2","1-2","1-1-2","1-2-3"],every:5,sub:"Socos retos rápidos, sem parar. Guarda volta sempre."},
-  intermediario:{calls:["1-2-3","1-2-3-2","3-2","5-6","Rajada!"],every:4,sub:"Mais golpes: retos, cruzados e uppers no máximo."},
-  avancado:{calls:["1-2-3-2","5-6-3","3 corpo, 3","1-2-3-4","Rajada!","Esquiva e rajada"],every:3,sub:"Tudo no máximo: sequências longas, corpo e cabeça."},
+  basico:{calls:["1-2","1-2-3","2-3-2","Rajada!"],every:5,sub:"Socos retos e cruzados rápidos, sem parar. Guarda volta sempre."},
+  intermediario:{calls:["1-2-3-2","5-6-5-6","Corpo! 3-4-3-4","Rajada!","1-2-3-6-3"],every:4,sub:"Retos, cruzados e uppers no máximo, cabeça e corpo."},
+  avancado:{calls:["1-2-3-2-3-2","5-6-3-2","Corpo! 3-4-3-4-3-4","Rajada!","Esquiva e rajada","1-2-3-6-3-2-3-2"],every:3,sub:"Tudo no máximo: sequências longas, corpo e cabeça, sem baixar o ritmo."},
 };
 export function buildDay(lv,n){
   const L=LEVELS[lv],I=dayInfo(n),W=L.weeks[I.phase],c=I.cycle;
@@ -69,7 +69,7 @@ export function buildDay(lv,n){
     return {...I,lv,rec:true,week:W,name:"Recuperação ativa",desc:"Dia de descanso. Se quiser se mexer, faça este treino leve de 20 minutos. Se preferir parar totalmente, também vale.",steps};
   }
   const F=FOCI[I.di],P=pick(F,lv,c,I.phase);
-  const every=Math.max(5,W.every-Math.min(c-1,2));
+  const every=Math.max(4,W.every-Math.min(c-1,2));
   const finish=W.finish;
   const steps=[...warmSteps(W.warm)];
   const all=P.rounds;const R=W.rounds;
