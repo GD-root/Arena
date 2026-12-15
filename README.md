@@ -3,7 +3,7 @@
 Um app de treino com duas portas: **Boxe** (o Shadowboxing) e **Academia** (musculação e calistenia).
 Funciona offline, pode ser instalado no celular e guarda o progresso no próprio aparelho.
 
-Publicado em https://gd-root.github.io/round-fantasma/
+Publicado em https://gd-root.github.io/arena/
 
 ## As partes
 

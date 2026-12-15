@@ -7,7 +7,7 @@ import marcaAutoral from "./ferramentas/marca-autoral.mjs";
 const pagina = (p) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
-  /* caminhos relativos: o app funciona em https://gd-root.github.io/round-fantasma/ ou em qualquer outra pasta */
+  /* caminhos relativos: o app funciona em https://gd-root.github.io/arena/ ou em qualquer outra pasta */
   base: "./",
   /* três páginas: a entrada do Arena, o Shadowboxing (boxe/) e a Academia (academia/) */
   build: {
