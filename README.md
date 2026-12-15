@@ -1,41 +1,54 @@
-# Shadowboxing
+# Arena
 
-Boxe de sombra diário em três níveis (Básico, Intermediário e Avançado), cada um com 3 módulos de uma semana
-(Básico 1, 2 e 3 e assim por diante), com:
+Um app de treino com duas portas: **Boxe** (o Shadowboxing) e **Academia** (musculação e calistenia).
+Funciona offline, pode ser instalado no celular e guarda o progresso no próprio aparelho.
 
-- sprints de golpes rápidos no fim de cada treino: 1 no Básico (30, 40 e 45 s); no Intermediário e no Avançado,
-  1, 2 e 3 sprints nos módulos 1, 2 e 3, mais longos e com mais golpes;
-- visual de academia de rua: o fundo mostra o ringue, onde o lutador treina manopla com o instrutor,
-  e no cronômetro o lutador bate no saco;
+Publicado em https://gd-root.github.io/arena/
 
-- cronômetro guiado por voz, que chama as combinações em cada round;
-- boneco animado que demonstra cada golpe, defesa, movimentação e exercício;
-- 61 técnicas, cada uma com os músculos que trabalha;
-- condicionamento que alterna os grupos musculares ao longo da semana (core, pernas, ombros, potência…);
-- modo destro (D) e canhoto (C) e quatro estilos de boneco;
-- progresso salvo no próprio aparelho e funcionamento offline.
+## As partes
+
+- **Entrada (Arena):** a foto das duas mãos, com a luva e o halter. Tocar em uma abre o app daquele lado.
+  A engrenagem abre as configurações: tema (dia, noite ou automático), instalar, apagar o progresso e sobre.
+- **Boxe (Shadowboxing):** boxe de sombra diário em três níveis, cada um com 3 módulos de uma semana:
+  - cronômetro guiado por voz, com gongo no fim de cada round e os golpes chamados pelo nome (ou pelo número);
+  - combinações que crescem de verdade a cada nível: ganchos, uppers, clinch, esquiva batendo, rajadas;
+  - "Meu treino": monte as suas sequências; o app avisa quando algo não encaixa e sugere a correção;
+  - boneco animado em cada técnica; Evolução com treinos do mês, semanas seguidas, peso e calendário.
+- **Academia:** Academia (aparelhos e pesos) e Calistenia (em casa), em três níveis:
+  - Iniciante em A, B e C (costas e bíceps; peito, ombros e tríceps; pernas e core), Intermediário e Avançado com divisões maiores;
+  - anéis de séries, minutos e cardio; lupa em cada exercício com o desenho do início e do fim e o passo a passo;
+  - ▶ conduz o treino: série, descanso contado, próxima série;
+  - personalizar cada treino, com aviso quando um exercício foge do foco do dia;
+  - Evolução com calendário e peso (o mesmo registro do Boxe); cor e formato dos botões personalizáveis.
 
 ## Como está organizado
 
 ```
-index.html              a página (só a estrutura)
-public/                 manifest e ícones (public/icons/)
+index.html              a entrada do Arena
+boxe/index.html         o Shadowboxing
+academia/index.html     a Academia
+public/                 manifest do Arena, ícones, a foto da entrada e as ilustrações (public/academia/ilus/)
 src/
-  app.js                telas, cronômetro, voz e progresso
+  app.js                Shadowboxing: telas, cronômetro, voz, Meu treino e evolução
   treino.js             monta os treinos por nível, semana e tema do dia
   boneco.js             poses, animações e o motor do boneco
-  lutador.js            o desenho "Academia": lutador, instrutor com manoplas e saco de pancada
-  academia.js           o cenário da academia de rua e o ringue animado do fundo
-  dados/
-    tecnicas.json         as técnicas por categoria: id, nome, descrição, erro comum, nível e músculos
-    temas.json            os 6 temas da semana: rounds e chamadas por nível e módulo (basico, basico2, basico3...)
-    niveis.json           os 3 módulos de cada nível (rounds, tempo, descanso, condicionamento e sprint)
-    condicionamento.json  conjuntos de exercícios, com nome e músculos
-    aquecimento.json, volta-a-calma.json, dicas.json
-tests/                  testes automáticos
+  lutador.js            o desenho do lutador, do instrutor e do saco (usado pelo boxe e pela academia)
+  academia.js           o cenário da academia de rua e o ringue animado do fundo do Shadowboxing
+  dados/                conteúdo do Shadowboxing em JSON (técnicas, temas, níveis, condicionamento…)
+  academia-app/
+    app.js              Academia: telas, player de séries, personalização e evolução
+    treinos.js          os treinos da Academia e da Calistenia, por nível
+    movimentos.js       passo a passo de cada exercício e os desenhos a traço
+    ilus.js             qual ilustração vai em cada exercício
+tests/                  testes automáticos (rodam a cada envio)
 ```
 
-### Acrescentar uma técnica
+As ilustrações dos exercícios em `public/academia/ilus/` são do Everkinetic (everkinetic.com),
+licença CC BY-SA 4.0; o crédito aparece no app ao lado de cada uma. Essas imagens (convertidas para tons
+de cinza e reduzidas) continuam sob a CC BY-SA 4.0 e não entram na reserva de direitos do LICENSE. Os exercícios sem ilustração
+usam desenhos a traço feitos pelo próprio app.
+
+### Acrescentar uma técnica no Shadowboxing
 
 1. Em `src/dados/tecnicas.json`, ponha a técnica na categoria certa, com um `id` novo e o `nivel`
    (`basico`, `intermediario` ou `avancado`).

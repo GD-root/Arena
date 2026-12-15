@@ -16,11 +16,11 @@
     "1",
     "1-1",
     "1-2",
-    "1-1-2",
-    "Jab, passo atrás",
-    "1-2, passo atrás",
-    "Saltita, 1-2",
-    "Jab, saltita, 1"
+    "Avança, 1",
+    "Recua, 1",
+    "1, passo atrás",
+    "Avança, 1-2",
+    "1-1-2"
    ]
   },
   "inter": {
@@ -33,18 +33,17 @@
     "Livre: domina a distância"
    ],
    "calls": [
-    "1",
-    "1-1",
-    "1-2",
-    "1-1-2",
-    "1-2-1",
-    "Jab e sai pra esquerda",
-    "Jab, recua",
-    "1-2, passo atrás",
-    "Jab no corpo, jab na cabeça",
-    "1-1-2-1",
-    "Jab saindo, 2",
-    "Jab saindo, jab saindo"
+    "1-2-3-2",
+    "1-1-2-3",
+    "Avança, 1-2, recua",
+    "1 no corpo, 1-2",
+    "Jab saindo, 2-3",
+    "1-2, pivô, 1",
+    "Finta, 1-2",
+    "1-6-3-2",
+    "Recua, 1-2-3",
+    "1-1, passo lateral, 2-3",
+    "Esquiva, 1-2-3"
    ]
   },
   "alt": {
@@ -57,14 +56,15 @@
     "Livre: só o jab manda"
    ],
    "calls": [
-    "Finta, 1-2",
-    "1-1-2-3",
-    "1 corpo, 1-2",
-    "1-2, pivô, 1",
-    "1-1, passo lateral, 2",
-    "Jab, esquiva, 2-3",
-    "Passo duplo, 1-2",
-    "Jab saindo, 2-3"
+    "1-1-2-3-2",
+    "Finta, 1-2-3-2",
+    "Avança, 1-2-3, recua, 1",
+    "1 no corpo, 1-2-3",
+    "Jab saindo, jab saindo, 2-3",
+    "1-2, esquiva, 2-3",
+    "1-6-3-2, sai",
+    "Passo duplo, 1-2-5",
+    "1-2, clinch, sai, 1-2"
    ]
   },
   "pro": {
@@ -77,14 +77,15 @@
     "Livre: jab de campeão"
    ],
    "calls": [
-    "Finta, 1-2-3",
-    "1, pivô, 2-3",
-    "Jab no corpo, 3 cabeça",
-    "1-1-2, passo lateral",
-    "Finta de jab, 3",
-    "1-2, finta, 2",
-    "Blitz, 1-2",
-    "Blitz, 1-2-3, sai em ângulo"
+    "1-1-2-3-2-3-2",
+    "Finta, 1-2-3-6-3-2",
+    "Avança, 1-2-3-2, recua, 1-1",
+    "1 no corpo, 1-2-3, pivô, 2-3",
+    "Blitz, 1-2-3-2, sai",
+    "Jab saindo, 2-3-2, esquiva, 2",
+    "1-2, pêndulo, 2-3-6-3",
+    "1-1-2, passo lateral, 3-2-3",
+    "Clinch, sai, 1-2-3-6"
    ]
   },
   "tecnicas": [
@@ -107,13 +108,14 @@
    ],
    "calls": [
     "1-2",
-    "1-2-3",
     "1-1-2",
+    "1-2-3",
+    "Avança, 1-2",
     "1-2, passo atrás",
-    "Jab, esquiva, 2",
-    "1-2-3, passo atrás",
-    "1, 2 no corpo",
-    "Saltita, 1-2-3"
+    "1, esquiva",
+    "1-6",
+    "Jab no corpo, 1",
+    "1-2-4"
    ]
   },
   "basico3": {
@@ -126,14 +128,14 @@
     "Livre: distância e sequência"
    ],
    "calls": [
-    "1-1-2-3",
-    "1-2-3-2",
-    "1-2, esquiva, 2",
-    "Jab, passo atrás, 1-2",
-    "1-2-5",
-    "1-1-2, passo lateral",
-    "1-2-3, esquiva",
-    "Saltita, 1-1-2"
+    "1-2-3",
+    "1-1-2",
+    "1-2, recua, 1",
+    "Avança, 1-2-3",
+    "1 no corpo, 1",
+    "1-2-3, passo atrás",
+    "Saltita, 1-2",
+    "1-6-3"
    ]
   }
  },
@@ -151,16 +153,14 @@
     "Livre: defende e devolve"
    ],
    "calls": [
-    "Bloqueia, 1-2",
-    "Esquiva, 2",
-    "Esquiva, 1",
-    "Passo atrás, 1-2",
     "Bloqueia, 2",
-    "Esquiva e volta à guarda",
+    "Esquiva, 2",
     "Cobertura, 1-2",
-    "Cotovelo, 2",
+    "Passo atrás, 1-2",
     "Pega o jab, 2",
-    "Cobertura, esquiva, 2"
+    "Esquiva e volta à guarda",
+    "Bloqueia, 1-2",
+    "Cotovelo, 2"
    ]
   },
   "inter": {
@@ -173,19 +173,17 @@
     "Livre: defesa primeiro"
    ],
    "calls": [
-    "Esquiva, 2",
-    "Esquiva, 3",
-    "Pêndulo, 3-2",
-    "Bloqueia, 1-2",
-    "Esquiva dupla, 3",
-    "Pull back, 2",
-    "Recua, 1-2",
-    "Parry, 2-3",
-    "Desce, 6-3",
-    "Esquiva, 2-3-2",
-    "Pega o jab, 2-3",
-    "Cobertura, 3-2",
-    "Cotovelo, 3 corpo"
+    "Esquiva, 3, esquiva, 2",
+    "Pêndulo, 3-2-3",
+    "Pull back, 2-3-2",
+    "Parry, 2-3-6",
+    "Esquiva, 4-3",
+    "Pêndulo, pêndulo, 3-2",
+    "Bloqueia, 3-2, sai",
+    "Esquiva, 5-6",
+    "Cobertura, 3 no corpo, 3",
+    "Clinch, sai, 1-2",
+    "Pega o jab, 2, esquiva, 2"
    ]
   },
   "alt": {
@@ -198,14 +196,15 @@
     "Livre: contra-ataque"
    ],
    "calls": [
-    "Esquiva, esquiva, 3-2",
-    "Pêndulo, pêndulo, 3",
-    "Bloqueia, 3-2-3",
-    "Pull back, 2-3",
-    "Parry, 2-3-2",
-    "Esquiva, 6-3-2",
-    "Pega o jab, 2, overhand",
-    "Cobertura, pêndulo, 3-2"
+    "Esquiva, 3, esquiva, 2-3-2",
+    "Pêndulo, 3-2, pêndulo, 3",
+    "Parry, 2-3-2, sai",
+    "Pull back, 2-3-6-3",
+    "Bloqueia, 3-2-3-2",
+    "Shoulder roll, 2-3",
+    "Esquiva, 6-3-2, pivô",
+    "Clinch, sai, 3-2",
+    "Cobertura, pêndulo, 5-6-3"
    ]
   },
   "pro": {
@@ -218,14 +217,15 @@
     "Livre: contra de campeão"
    ],
    "calls": [
-    "Shoulder roll, 2",
-    "Pull back, 2-3",
-    "Check hook",
-    "Esquiva, 6-3",
-    "Parry, 2, pivô",
-    "Pêndulo, 3-2-3",
-    "Pivô reverso, 2",
-    "Shoulder roll, pega o jab, 2"
+    "Shoulder roll, 2-3-2, esquiva, 2",
+    "Check hook, 2-3",
+    "Pull back, 2-3-6-3-2",
+    "Pêndulo, pêndulo, 3-2-3-6",
+    "Esquiva, 3, esquiva, 4, 5-6",
+    "Parry, 2-3-2, pivô reverso",
+    "Clinch, sai, 6-3-2-3",
+    "Pega o jab, 2, overhand, 3-2",
+    "Bloqueia, 3-2, esquiva, 2-3-2"
    ]
   },
   "tecnicas": [
@@ -253,13 +253,13 @@
    ],
    "calls": [
     "Esquiva, 2-3",
-    "Bloqueia, 1-2-3",
-    "Esquiva, esquiva, 2",
-    "Cobertura, 3-2",
-    "Passo atrás, 2-3",
-    "Esquiva e volta à guarda",
+    "Pêndulo, 3",
+    "Bloqueia, 3-2",
     "Pega o jab, 2-3",
-    "Bloqueia, 3"
+    "Esquiva, esquiva, 2",
+    "Recua, 1-2",
+    "Cobertura, 6-3",
+    "Cotovelo, 3 no corpo"
    ]
   },
   "basico3": {
@@ -272,14 +272,14 @@
     "Livre: cabeça viva"
    ],
    "calls": [
-    "Pêndulo, 3",
     "Pêndulo, 3-2",
-    "Esquiva, 2, pêndulo",
     "Esquiva, 2-3-2",
-    "Bloqueia, esquiva, 2",
-    "Pêndulo, 1-2-3",
-    "Cobertura, pêndulo, 2",
-    "Esquiva e volta à guarda, 1-2"
+    "Parry, 2-3",
+    "Bloqueia, 3-2-3",
+    "Pull back, 2",
+    "Esquiva, 6-3",
+    "Cobertura, esquiva, 2",
+    "Pega o jab, 2-3-2"
    ]
   }
  },
@@ -297,14 +297,14 @@
     "Livre: dois níveis"
    ],
    "calls": [
-    "1-2 no corpo",
-    "Jab no corpo",
+    "1 no corpo",
     "2 no corpo",
+    "1-2 no corpo",
     "1, 2 no corpo",
-    "Desce e 1-2",
+    "Agacha, 1-2",
+    "3 no corpo",
     "1-2-3",
-    "Cotovelo, 1-2",
-    "2 no corpo, cotovelo"
+    "2 no corpo, 3"
    ]
   },
   "inter": {
@@ -317,18 +317,17 @@
     "Livre: trabalha o corpo"
    ],
    "calls": [
-    "1-2 no corpo",
-    "Jab corpo, jab cabeça",
-    "3 corpo, 3 cabeça",
-    "1-2-3 corpo",
-    "2 corpo, 3 cabeça",
-    "6-3-2",
-    "1-2, 3 no corpo",
-    "5-6",
-    "3 corpo, 2",
-    "1-6-3",
-    "1 corpo, overhand",
-    "Cotovelo, 3 corpo, 3"
+    "1-2, 3 no corpo, 3",
+    "6-3-2-3",
+    "5-6-3-2",
+    "2 no corpo, 3-2-3",
+    "1-2-3 no corpo, 2",
+    "3 no corpo, 3, 2, esquiva",
+    "1-6-3-4",
+    "Agacha, 4-3-2",
+    "3 no corpo, 4 no corpo, 3",
+    "1-2, 5-6-3",
+    "Esquiva, 3 no corpo, 3"
    ]
   },
   "alt": {
@@ -341,14 +340,15 @@
     "Livre: castiga o corpo"
    ],
    "calls": [
-    "3 corpo, 3 cabeça, 2",
-    "1-2, 3 corpo, 3",
-    "5 corpo, 3 cabeça",
-    "2 corpo, 3-2",
-    "1-2-3 corpo, 2",
-    "6 corpo, 3-2",
-    "5 corpo, overhand",
-    "3 corpo, cotovelo, 2"
+    "1-2, 3 no corpo, 3, 2-3",
+    "5 no corpo, 3-2-3",
+    "3 no corpo, 3 no corpo, 3, 2",
+    "6-3-2, esquiva, 2-3",
+    "1-2-3-4 no corpo",
+    "Agacha, 6-3-6-3",
+    "1-6-3-2, saltita",
+    "2 no corpo, 3, overhand",
+    "Clinch, sai, 3 no corpo, 3"
    ]
   },
   "pro": {
@@ -361,14 +361,15 @@
     "Livre: castiga o corpo"
    ],
    "calls": [
-    "3 fígado, 3 cabeça",
-    "1-2, 3 corpo, 6",
-    "5 corpo, 3 cabeça, 2",
-    "2 corpo, 3, pivô",
-    "6-3 corpo, 3 cabeça",
-    "1-2-3-6-3",
-    "2 corpo, overhand, 3",
-    "1-2, 3 corpo, overhand"
+    "1-2, 3 no corpo, 3, 2-3-2",
+    "3 no fígado, 3, 6-3-2",
+    "5-6-3-4-3-2",
+    "1-2-3-6-3-2-3",
+    "2 no corpo, 3-2, esquiva, 6-3",
+    "Esquiva, 3 no corpo, 3, 4, 5-6",
+    "1-2, overhand, 3 no corpo, 3",
+    "Clinch, sai, 6-3-2-3-2",
+    "Agacha, 3 no corpo, 3 no corpo, 3, 2"
    ]
   },
   "tecnicas": [
@@ -389,14 +390,14 @@
     "Livre: dois níveis"
    ],
    "calls": [
-    "1, 2 no corpo",
     "1-2, 3 no corpo",
-    "3 corpo, 3 cabeça",
-    "1-2-5",
-    "2 no corpo, 3",
-    "Desce e 1-2-3",
-    "1-6-3",
-    "5-6"
+    "3 no corpo, 3",
+    "6-3",
+    "2 no corpo, 3-2",
+    "Agacha, 3-2",
+    "1-6",
+    "5-6",
+    "1 no corpo, 1-2"
    ]
   },
   "basico3": {
@@ -409,14 +410,14 @@
     "Livre: muda a altura"
    ],
    "calls": [
-    "1-2-3 corpo",
+    "1-2-3 no corpo",
+    "3 no corpo, 3, 2",
     "6-3-2",
-    "3 corpo, 3 cabeça, 2",
-    "Pêndulo, 3 corpo",
-    "1-2, 3 corpo, 2",
-    "5-6-3",
-    "1, 2 no corpo, 3",
-    "Esquiva, 3 corpo, 3"
+    "1-2, 5-6",
+    "2 no corpo, 3-2",
+    "Agacha, 6-3",
+    "1-6-3",
+    "3 no corpo, 4"
    ]
   }
  },
@@ -434,9 +435,9 @@
     "Livre: pés vivos"
    ],
    "calls": [
-    "Passo à frente, 1",
+    "Avança, 1",
+    "Recua",
     "Passo lateral, 1-2",
-    "Passo atrás",
     "Entra, 1-2, sai",
     "Circula pra esquerda",
     "Circula pra direita",
@@ -454,18 +455,16 @@
     "Livre: nunca parado"
    ],
    "calls": [
-    "Pivô, 1-2",
-    "Sai pra direita, 2-3",
-    "Entra e sai, 1",
-    "Ângulo, 3-2",
-    "Circula pra esquerda",
-    "Passo lateral, 1-2-3",
-    "Recua, pivô, 2",
-    "Entra com 1-2, sai",
-    "Troca de base",
-    "Circula pra direita, 1",
-    "Passo duplo, 1-2",
-    "Passo duplo atrás, 2"
+    "Saltita pra direita, 5-6, saltita pra esquerda, 5-6",
+    "Pivô, 3-2-3",
+    "Passo lateral, 1-2-3-2",
+    "Entra, 1-2-3-2, sai",
+    "Troca de base, 1-2",
+    "Circula, finta, 2-3",
+    "Passo duplo, 1-2-3",
+    "Recua, pivô, 3-2",
+    "Ângulo, 6-3-2",
+    "Avança, 1-2, recua, 1-2"
    ]
   },
   "alt": {
@@ -478,14 +477,15 @@
     "Livre: dono do ringue"
    ],
    "calls": [
-    "Pivô, 3-2",
-    "Passo lateral, 1-2-3",
-    "Troca de base, 1-2",
-    "Entra, 1-2-3, sai em ângulo",
-    "Circula, finta, 2",
-    "Recua, pivô, 3-2",
-    "Passo duplo, 1-2-3, sai",
-    "Pivô reverso"
+    "Saltita de lado a lado, 5-6-5-6",
+    "Pivô, 3-2-3, sai",
+    "Entra, 1-2-3-6, sai",
+    "Troca de base, 2-3-2",
+    "L-step, 2-3",
+    "Passo duplo, 1-2-3-2, sai",
+    "Corta, 1-2-3",
+    "Recua, pivô, 3-2-3",
+    "Saltita, 1-2, esquiva, 2"
    ]
   },
   "pro": {
@@ -498,14 +498,15 @@
     "Livre: domínio de ringue"
    ],
    "calls": [
-    "L-step, 2",
-    "Pivô, 3-2-3",
-    "Troca de base, 2-3",
-    "Corta, 1-2-3",
-    "Passo lateral, 3-2",
-    "Finta, ângulo, 2",
-    "Pivô reverso, 3-2",
-    "Blitz, pivô, 2"
+    "Saltita pra direita, 5-6, saltita pra esquerda, 5-6, 3-2",
+    "L-step, 2-3-2",
+    "Pivô, 3-2-3-6-3",
+    "Blitz, 1-2-3, pivô, 2-3",
+    "Corta, 1-2-3-6, sai",
+    "Troca de base, 2-3-2-3",
+    "Finta, ângulo, 2-3-2",
+    "Pivô reverso, 3-2-3",
+    "Avança, 1-2-3-2, recua, 1-1, pivô"
    ]
   },
   "tecnicas": [
@@ -531,14 +532,14 @@
     "Livre: pés e mãos juntos"
    ],
    "calls": [
-    "Passo à frente, 1-2",
+    "Avança, 1-2, recua",
     "Passo lateral, 1-2-3",
-    "Entra, 1-2-3, sai",
-    "Passo atrás, 2-3",
     "Saltita, 1-2",
-    "Passo lateral, 3-2",
-    "Passo à frente, 1-1-2",
-    "Saltita, passo lateral, 1"
+    "Circula, 1",
+    "Pivô, 1-2",
+    "Entra, 1-2-3, sai",
+    "Saltita pra direita, 6",
+    "Saltita pra esquerda, 5"
    ]
   },
   "basico3": {
@@ -551,14 +552,14 @@
     "Livre: nunca parado"
    ],
    "calls": [
-    "Entra, 1-2-3-2, sai",
-    "Passo lateral, pêndulo, 2",
-    "Passo atrás, 1-2-3",
-    "Saltita, esquiva, 2",
-    "Passo à frente, 1-2-5",
-    "Passo lateral, 1-1-2",
-    "Circula pra esquerda",
-    "Circula pra direita"
+    "Pivô, 3-2",
+    "Sai pra direita, 2-3",
+    "Saltita pra direita, 6, saltita pra esquerda, 5",
+    "Avança, 1-2-3",
+    "Troca de base",
+    "Circula, 1-2-3",
+    "Recua, pivô, 2",
+    "Entra, 1-2-3, sai"
    ]
   }
  },
@@ -577,13 +578,13 @@
    ],
    "calls": [
     "1-2",
-    "1-2-3",
     "2-3",
-    "1-2-3-2",
+    "1-2-3",
     "3-2",
     "1-1-2",
     "1-2, 1-2",
-    "2-3-2"
+    "2-3-2",
+    "2-3"
    ]
   },
   "inter": {
@@ -596,19 +597,17 @@
     "Livre: sequências longas"
    ],
    "calls": [
-    "1-2-3-2",
-    "1-6-3-2",
-    "3-2-3",
-    "5-2-3",
-    "1-2-5-2",
-    "2-3-6-3",
-    "1-2-3, 2 forte",
-    "3-6-3",
-    "1-2-3-4",
+    "1-2-3-2-3",
+    "1-2-5-2-3",
     "6-3-2-3",
-    "1, overhand",
-    "2-3, overhand",
-    "Overhand, 3-2"
+    "5-6-3-2",
+    "1-2-3-4",
+    "2-3-6-3",
+    "3-6-3-2",
+    "1, overhand, 3",
+    "1-2-3, 2 forte",
+    "4-3-2-3",
+    "1-2, esquiva, 2-3"
    ]
   },
   "alt": {
@@ -621,13 +620,14 @@
     "Livre: rajadas longas"
    ],
    "calls": [
-    "1-2-3-2-3",
-    "1-2-5-2-3",
-    "3-3-2",
-    "1-2-3, esquiva, 2",
+    "1-2-3-6-3-2",
+    "5-6-5-6-3-2",
+    "1-2-3-2, esquiva, 2-3",
     "2-3-2-5-2",
     "1-6-3-2-3",
-    "1-2-3, overhand",
+    "1-2-3, overhand, 3",
+    "3-3-2-3-2",
+    "6-3-6-3-2",
     "Overhand, 3, overhand"
    ]
   },
@@ -641,14 +641,15 @@
     "Livre: tudo forte"
    ],
    "calls": [
-    "1-2-3-2-3-2",
-    "3-3-2-3",
-    "6-3 corpo, 3",
-    "1-2-3-4",
-    "2-3-2, esquiva, 2",
-    "5-2-3-2",
-    "Blitz, 2-3-2",
-    "1-2, overhand, 3-2"
+    "1-2-3-2-3-2-5-6",
+    "1-2-3-6-3-2-3-2",
+    "5-6-3-2, esquiva, 2-3-2",
+    "1-1-2-3-4-3-2",
+    "6-3-2-3, pêndulo, 2-3",
+    "Blitz, 2-3-2-3-2",
+    "1-2, overhand, 3-2-3",
+    "3-3-2-5-6-3",
+    "1-2-5-6-3-4-3-2"
    ]
   },
   "tecnicas": [
@@ -670,14 +671,14 @@
     "Livre: força com técnica"
    ],
    "calls": [
-    "1-2-3",
-    "1-2-4",
-    "5-6",
     "1-2-3-2",
+    "6-3",
+    "1-2-5",
     "3-2-3",
-    "2-3-2",
-    "1-6-3",
-    "1-2, 5-2"
+    "5-6",
+    "2-3-6",
+    "1-2, 3",
+    "1-6-3"
    ]
   },
   "basico3": {
@@ -690,14 +691,14 @@
     "Livre: termina forte"
    ],
    "calls": [
-    "1-2-3-2",
+    "1-2-3-6",
     "6-3-2",
-    "3-4-3",
-    "1-2-3-4",
-    "Pêndulo, 3-2",
-    "5-2-3",
+    "5-6-3",
     "1-2-5-2",
-    "2-3-2, esquiva, 2"
+    "3-3-2",
+    "2-3-2-3",
+    "1-6-3-2",
+    "4-3-2"
    ]
   }
  },
@@ -720,9 +721,9 @@
     "Agacha e 1-2",
     "Saltita na base",
     "1-2-3 rápido",
-    "Rajada!",
     "Joelho alto, saltita",
-    "Socos rápidos e cobertura"
+    "Socos rápidos e cobertura",
+    "Rajada!"
    ]
   },
   "inter": {
@@ -735,18 +736,17 @@
     "Livre: até o sino"
    ],
    "calls": [
-    "Rajada! Socos rápidos",
-    "1-2 sem parar",
-    "Agacha e 1-2",
-    "Pressiona, 1-2-3",
-    "Esquiva e rajada",
-    "Burpee e 1-2",
-    "1-2-3-2 rápido",
-    "Upper rápido, 5-6",
-    "Corpo! 3-4-3-4",
-    "Pernas, saltita",
-    "Sprawl e 1-2",
-    "Joelho alto e rajada"
+    "Rajada 20 segundos!",
+    "Burpee e 1-2-3-2",
+    "5-6-5-6-5-6",
+    "Corpo! 3-4-3-4-3-4",
+    "Sprawl, 1-2-3",
+    "Esquiva, esquiva, rajada",
+    "Saltita de lado a lado, 5-6",
+    "Agacha, 3-2-3",
+    "Pressiona, 1-2-3-2",
+    "Joelho alto, rajada",
+    "Clinch, sai, rajada"
    ]
   },
   "alt": {
@@ -759,13 +759,14 @@
     "Livre: até o sino"
    ],
    "calls": [
-    "Rajada 20 segundos!",
-    "Burpee e 1-2-3",
-    "Agacha e 3-2",
-    "1-2 rápido, pêndulo",
-    "Socos rápidos e esquiva",
-    "Corpo! 3-4-5-6",
-    "Sprawl, 1-2-3",
+    "Rajada 30 segundos!",
+    "Burpee e 1-2-3-2-3",
+    "Sprawl, 1-2-3-2",
+    "Corpo! 3-4-5-6-3-4",
+    "Pêndulo, rajada",
+    "Saltita de lado a lado, 5-6-5-6",
+    "Pressiona, 1-2-3-6-3",
+    "Agacha, 6-3-2-3",
     "Rajada, cobertura, rajada"
    ]
   },
@@ -779,14 +780,15 @@
     "Livre: até o sino"
    ],
    "calls": [
-    "Rajada 30 segundos!",
-    "Pressiona, 1-2-3-2",
-    "Burpee e 1-2-3-2",
-    "Corpo! 3-4-3-4-3",
-    "Esquiva, rajada",
-    "Socos rápidos, pêndulo",
-    "Sprawl, blitz, 1-2",
-    "Joelho alto, rajada 20 segundos!"
+    "Rajada 40 segundos!",
+    "Burpee, sprawl, 1-2-3-2",
+    "Corpo! 3-4-3-4-5-6-3-2",
+    "Pressiona, 1-2-3-2-3-2",
+    "Sprawl, blitz, 1-2-3",
+    "Esquiva, esquiva, rajada 20 segundos!",
+    "Saltita de lado a lado, 5-6-5-6-5-6",
+    "Clinch, sai, rajada",
+    "Joelho alto, rajada 30 segundos!"
    ]
   },
   "tecnicas": [
@@ -806,14 +808,14 @@
     "Livre: até o sino"
    ],
    "calls": [
-    "1-2 sem parar",
-    "Agacha e 1-2-3",
-    "5-6 rápido",
-    "Socos rápidos e cobertura",
-    "Saltita, 1-2-3",
-    "Rajada!",
-    "1-2-3-2 rápido",
-    "Joelho alto, 1-2"
+    "Rajada! Socos rápidos",
+    "1-2-3 sem parar",
+    "Agacha e 3-2",
+    "Saltita, 5-6",
+    "Corpo! 3-4-3-4",
+    "Burpee e 1-2",
+    "Socos rápidos e esquiva",
+    "Joelho alto e rajada"
    ]
   },
   "basico3": {
@@ -826,14 +828,14 @@
     "Livre: até o sino"
    ],
    "calls": [
-    "1-2-3-2 rápido",
-    "Agacha e 1-2-3-2",
+    "Rajada 15 segundos!",
+    "Burpee e 1-2-3",
+    "5-6-5-6 rápido",
     "Corpo! 3-4-3-4",
+    "Agacha, 6-3",
     "Esquiva e rajada",
-    "Pêndulo, socos rápidos",
-    "Rajada!",
-    "5-6-5-6",
-    "Burpee e 1-2"
+    "Esquiva, 1-2",
+    "1-2-3-2 sem parar"
    ]
   }
  }

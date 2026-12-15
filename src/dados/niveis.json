@@ -1,7 +1,7 @@
 {
  "basico": {
   "name": "Básico",
-  "who": "Começando agora ou voltando a treinar. Jab, direto, cruzado e upper, esquiva e pêndulo, em 3 módulos.",
+  "who": "Começando agora ou voltando a treinar. Sequências de 2 e 3 golpes com jab, direto, cruzado e upper, esquiva e pêndulo, em ritmo tranquilo.",
   "weeks": [
    {
     "name": "Básico 1 · Fundamentos",
@@ -11,7 +11,7 @@
     "rest": 60,
     "warm": 360,
     "cool": 240,
-    "every": 16,
+    "every": 15,
     "finish": 0,
     "cond": {
      "set": "E",
@@ -33,7 +33,7 @@
     "rest": 60,
     "warm": 300,
     "cool": 180,
-    "every": 14,
+    "every": 13,
     "finish": 0,
     "cond": {
      "set": "A",
@@ -73,7 +73,7 @@
  },
  "intermediario": {
   "name": "Intermediário",
-  "who": "Já treinou boxe. Combinações de 3 e 4 golpes, esquiva, pêndulo, ângulos e trabalho de corpo.",
+  "who": "Já treinou boxe. Sequências de 3 a 5 golpes com defesa no meio: esquiva batendo, pêndulo, clinch, saltitar dando upper e trabalho de corpo.",
   "weeks": [
    {
     "name": "Intermediário 1 · Base",
@@ -83,7 +83,7 @@
     "rest": 60,
     "warm": 300,
     "cool": 150,
-    "every": 12,
+    "every": 9,
     "finish": 0,
     "cond": {
      "set": "B",
@@ -105,7 +105,7 @@
     "rest": 60,
     "warm": 300,
     "cool": 120,
-    "every": 10,
+    "every": 8,
     "finish": 0,
     "cond": {
      "set": "C",
@@ -127,7 +127,7 @@
     "rest": 45,
     "warm": 240,
     "cool": 120,
-    "every": 8,
+    "every": 7,
     "finish": 0,
     "cond": {
      "set": "D",
@@ -145,7 +145,7 @@
  },
  "avancado": {
   "name": "Avançado",
-  "who": "Boxe consolidado. Shoulder roll, check hook, fintas, L-step e sequências longas em ritmo de luta.",
+  "who": "Boxe consolidado. Sequências de 6 a 8 golpes em ritmo de luta, rajadas longas, shoulder roll, check hook, fintas e saídas em ângulo.",
   "weeks": [
    {
     "name": "Avançado 1 · Técnica",
@@ -155,7 +155,7 @@
     "rest": 45,
     "warm": 240,
     "cool": 120,
-    "every": 8,
+    "every": 6,
     "finish": 0,
     "cond": {
      "set": "C",
@@ -177,7 +177,7 @@
     "rest": 45,
     "warm": 240,
     "cool": 90,
-    "every": 7,
+    "every": 5,
     "finish": 0,
     "cond": {
      "set": "D",
@@ -199,7 +199,7 @@
     "rest": 30,
     "warm": 240,
     "cool": 120,
-    "every": 6,
+    "every": 4,
     "finish": 0,
     "cond": {
      "set": "D",

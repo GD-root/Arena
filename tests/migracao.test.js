@@ -18,8 +18,9 @@ describe("igual à versão anterior", () => {
     for (const [k, antiga] of Object.entries(g.ANIM)) expect(json(ANIM[k]), k).toEqual(antiga);
   });
   /* Correção feita de propósito: trechos com "jab" por extenso ou "passo atrás" deixavam o boneco parado;
-     agora ele faz o movimento. Nessas chamadas a animação só pode ter ficado maior. */
-  const corrigida = (c) => /passo atrás|\bjab\b/i.test(c);
+     agora ele faz o movimento. O mesmo vale, desde a versão Arena, para "entra", "sai", "avança", "pressiona",
+     "corta" e "clinch", que ganharam deslocamento próprio. Nessas chamadas a animação só pode ter ficado maior. */
+  const corrigida = (c) => /passo atrás|\bjab\b|\b(entra|sai|avança|pressiona|corta|clinch)\b/i.test(c);
   it("as 152 combinações antigas (as com jab por extenso ou passo atrás ganharam movimento)", () => {
     let corrigidas = 0;
     for (const [c, esperado] of Object.entries(g.combos)) {
@@ -29,6 +30,6 @@ describe("igual à versão anterior", () => {
       expect(novo.frames.length, c).toBeGreaterThan(esperado.frames.length);
       corrigidas++;
     }
-    expect(corrigidas).toBeLessThan(15);
+    expect(corrigidas).toBeLessThan(25);
   });
 });

@@ -190,6 +190,9 @@ const ANIM={
  flexaot:{view:"body",frames:[[HP,0,200],[LP,500,100],[HP,400,0],[HT,400,300],[HP,400,200]]},
  sprawl:{view:"body",frames:[[S,0,200],[QB,260,0],[LP,240,140],[QB,260,0],[S,260,300]]}
 };
+/* clinch: chega junto e amarra os braços do adversário, cabeça colada ao lado */
+const CLN=md(all(S,8,0),{h:[116,44],n:[112,60],lh:[152,72],le:[136,86],rh:[146,78],re:[124,90]});
+ANIM.clinch={view:"body",frames:[[S,0,300],[all(S,8,0),260,0],[CLN,240,700],[md(CLN,{lh:[140,70],rh:[136,74]}),220,200],[all(S,-12,0),260,120],[S,260,400]]};
 // Combinações: transforma "1-2, esquiva, 3" em uma sequência de poses
 function comboAnim(call){
   const fr=[[S,0,120]];const L=String(call||"").toLowerCase();
@@ -217,6 +220,10 @@ function comboAnim(call){
     if(/agacha/.test(seg)){push(bend(S,26),260,80);push(S,220,0)}
     if(/saltita|pernas/.test(seg)){for(let i=0;i<3;i++){push(all(S,0,-7),140,0);push(S,140,0)}}
     if(/pivô|l-step|ângulo|circula|passo lateral|sai pra|troca de base/.test(seg)&&!/\d/.test(seg)){push(all(S,10,0),220,100);push(S,240,0)}
+    if(/clinch/.test(seg)){push(CLN,220,500);push(md(CLN,{lh:[140,70],rh:[136,74]}),200,200)}
+    if(/^(avança|entra|pressiona)\b/.test(seg)){push(all(S,12,0),180,40);push(S,200,0)}
+    if(/^sai\b/.test(seg)&&!/sai pra/.test(seg)){push(all(S,-12,0),200,80);push(S,220,0)}
+    if(/^corta\b/.test(seg)){push(all(S,8,0),160,0)}
     const m=seg.match(/\d(?:-\d)*/g);if(m)m.forEach(g=>g.split("-").forEach((d,i,arr)=>{const st=(body&&i===0)?BODY[d]:STRIKE[d];if(!st)return;push(st,d==="1"?150:180,50);if(i<arr.length-1)push(md(S,{h:st.h}),120,0)}));
     if(m)push(S,170,0);
     /* trecho que nada acima entendeu: "jab" por extenso e "passo atrás" */
