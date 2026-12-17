@@ -4,28 +4,28 @@
 export const GRUPOS_ACADEMIA = [
   { id: "puxadaV", nome: "puxada de cima para baixo", musc: "Costas e bíceps", ops: [
     ["Puxada na frente (pulley)", "Polia"], ["Puxada com pegada neutra", "Polia"], ["Puxada aberta", "Polia"], ["Puxada na frente", "Polia"],
-    ["Barra fixa", "Barra fixa"], ["Barra fixa assistida (máquina ou elástico)", "Máquina"], ["Puxada unilateral no cabo", "Polia"], ["Pulldown com braço reto", "Polia"], ["Barra fixa com peso", "Barra fixa"]] },
+    ["Barra fixa", "Barra fixa"], ["Barra fixa assistida (máquina ou elástico)", "Máquina"], ["Puxada unilateral no cabo", "Polia"], ["Pulldown com braço reto", "Polia"], ["Barra fixa com peso", "Barra fixa"], ["Puxada articulada (máquina)", "Máquina articulada"]] },
   { id: "remada", nome: "remada", musc: "Costas", ops: [
     ["Remada baixa no cabo", "Polia"], ["Remada unilateral com halter", "Halter e banco"], ["Remada curvada com barra", "Barra"], ["Remada curvada com halteres", "Halteres"],
-    ["Remada cavalinho (T-bar)", "Barra T"], ["Remada na máquina (articulada)", "Máquina"], ["Remada no cabo unilateral", "Polia"], ["Remada apoiada no banco inclinado", "Halteres e banco"]] },
+    ["Remada cavalinho (T-bar)", "Barra T"], ["Remada na máquina (articulada)", "Máquina"], ["Remada no cabo unilateral", "Polia"], ["Remada apoiada no banco inclinado", "Halteres e banco"], ["Remada articulada (Hammer)", "Máquina articulada"], ["Remada com apoio no peito (máquina)", "Máquina"]] },
   { id: "rosca", nome: "rosca", musc: "Bíceps", ops: [
     ["Rosca direta com barra", "Barra"], ["Rosca direta com halteres", "Halteres"], ["Rosca alternada", "Halteres"], ["Rosca martelo", "Halteres"],
-    ["Rosca no cabo", "Polia"], ["Rosca scott", "Banco scott"], ["Rosca concentrada", "Halter"], ["Rosca na máquina", "Máquina"]] },
+    ["Rosca no cabo", "Polia"], ["Rosca scott", "Banco scott"], ["Rosca concentrada", "Halter"], ["Rosca na máquina", "Máquina"], ["Rosca no banco scott na máquina", "Máquina"]] },
   { id: "punho", nome: "antebraço e pegada", musc: "Antebraços", ops: [
     ["Rosca de punho com barra", "Barra"], ["Rosca de punho com halteres", "Halteres"], ["Rosca inversa (pegada por cima)", "Barra"], ["Rosca de punho no cabo", "Polia"],
     ["Caminhada do fazendeiro", "Halteres"], ["Pendurar na barra", "Barra fixa"], ["Bi-set: rosca de punho + extensão de punho", "Barra"], ["Caminhada do fazendeiro pesada", "Halteres"]] },
   { id: "supino", nome: "supino reto", musc: "Peito, ombros e tríceps", ops: [
     ["Supino reto com barra", "Barra e banco"], ["Supino reto com halteres", "Halteres e banco"], ["Supino na máquina (chest press)", "Máquina"], ["Supino reto no Smith", "Smith"],
-    ["Flexão de braço", "Sem aparelho"], ["Supino declinado", "Barra e banco"], ["Paralelas com peso", "Paralelas"]] },
+    ["Flexão de braço", "Sem aparelho"], ["Supino declinado", "Barra e banco"], ["Paralelas com peso", "Paralelas"], ["Supino articulado (Hammer)", "Máquina articulada"], ["Supino vertical na máquina", "Máquina"]] },
   { id: "supinoInc", nome: "supino inclinado", musc: "Peito superior", ops: [
     ["Supino inclinado com barra", "Barra e banco"], ["Supino inclinado com halteres", "Halteres e banco"], ["Supino inclinado na máquina", "Máquina"], ["Supino inclinado no Smith", "Smith"],
-    ["Crossover de baixo para cima", "Polia"], ["Flexão declinada (pés no banco)", "Banco"]] },
+    ["Crossover de baixo para cima", "Polia"], ["Flexão declinada (pés no banco)", "Banco"], ["Supino inclinado articulado (Hammer)", "Máquina articulada"]] },
   { id: "crucifixo", nome: "abrir e fechar os braços", musc: "Peito", ops: [
     ["Crucifixo na máquina (voador)", "Máquina"], ["Crucifixo com halteres", "Halteres e banco"], ["Crucifixo no cross-over", "Polia"], ["Crucifixo inclinado", "Halteres e banco"],
-    ["Crossover de baixo para cima", "Polia"], ["Crucifixo no cabo deitado", "Polia e banco"]] },
+    ["Crossover de baixo para cima", "Polia"], ["Crucifixo no cabo deitado", "Polia e banco"], ["Voador (peck deck) com pegada nos cotovelos", "Máquina"]] },
   { id: "desenv", nome: "desenvolvimento", musc: "Ombros", ops: [
     ["Desenvolvimento com halteres sentado", "Halteres e banco"], ["Desenvolvimento na máquina", "Máquina"], ["Desenvolvimento militar com barra", "Barra"], ["Desenvolvimento no Smith", "Smith"],
-    ["Desenvolvimento Arnold", "Halteres"], ["Desenvolvimento militar", "Barra"], ["Desenvolvimento com halteres", "Halteres"]] },
+    ["Desenvolvimento Arnold", "Halteres"], ["Desenvolvimento militar", "Barra"], ["Desenvolvimento com halteres", "Halteres"], ["Desenvolvimento articulado (Hammer)", "Máquina articulada"]] },
   { id: "elevLat", nome: "elevação lateral", musc: "Ombros (lateral)", ops: [
     ["Elevação lateral", "Halteres"], ["Elevação lateral no cabo", "Polia"], ["Elevação lateral na máquina", "Máquina"], ["Elevação lateral inclinado no banco", "Halteres e banco"],
     ["Elevação lateral (drop set na última)", "Halteres"]] },
@@ -34,10 +34,10 @@ export const GRUPOS_ACADEMIA = [
     ["Elevação posterior deitado no banco inclinado", "Halteres e banco"]] },
   { id: "triceps", nome: "tríceps", musc: "Tríceps", ops: [
     ["Tríceps na polia", "Polia"], ["Tríceps na corda", "Polia"], ["Tríceps testa", "Barra e banco"], ["Tríceps francês com halter", "Halter"], ["Tríceps coice", "Halter"],
-    ["Mergulho no banco", "Banco"], ["Tríceps na máquina", "Máquina"], ["Supino fechado", "Barra e banco"], ["Bi-set: tríceps na corda + mergulho no banco", "Polia e banco"]] },
+    ["Mergulho no banco", "Banco"], ["Tríceps na máquina", "Máquina"], ["Supino fechado", "Barra e banco"], ["Bi-set: tríceps na corda + mergulho no banco", "Polia e banco"], ["Mergulho na máquina (sentado)", "Máquina"]] },
   { id: "agacha", nome: "agachamento", musc: "Coxas e glúteos", ops: [
     ["Agachamento livre", "Barra e rack"], ["Leg press", "Máquina"], ["Agachamento no Smith", "Smith"], ["Agachamento hack", "Máquina"], ["Agachamento goblet com halter", "Halter"],
-    ["Agachamento frontal", "Barra e rack"], ["Leg press (drop set na última)", "Máquina"], ["Afundo búlgaro com halteres", "Halteres e banco"]] },
+    ["Agachamento frontal", "Barra e rack"], ["Leg press (drop set na última)", "Máquina"], ["Afundo búlgaro com halteres", "Halteres e banco"], ["Agachamento no pêndulo (máquina)", "Máquina"], ["Agachamento na máquina (V-squat)", "Máquina"]] },
   { id: "extensora", nome: "frente da coxa", musc: "Quadríceps", ops: [
     ["Cadeira extensora", "Máquina"], ["Cadeira extensora (drop set na última)", "Máquina"], ["Leg press com pés baixos", "Máquina"], ["Agachamento goblet com halter", "Halter"], ["Afundo alternado com halteres", "Halteres"]] },
   { id: "flexora", nome: "posterior da coxa", musc: "Posterior da coxa", ops: [
@@ -47,9 +47,9 @@ export const GRUPOS_ACADEMIA = [
   { id: "unilateral", nome: "perna de cada vez", musc: "Coxas e glúteos", ops: [
     ["Afundo búlgaro com halteres", "Halteres e banco"], ["Afundo alternado com halteres", "Halteres"], ["Afundo reverso", "Sem aparelho"], ["Subida no banco (step-up)", "Banco"], ["Leg press unilateral", "Máquina"]] },
   { id: "gluteo", nome: "glúteo", musc: "Glúteos", ops: [
-    ["Elevação pélvica (hip thrust)", "Barra e banco"], ["Elevação pélvica na máquina", "Máquina"], ["Ponte de glúteo com halter", "Halter"], ["Elevação pélvica unilateral", "Banco"]] },
+    ["Elevação pélvica (hip thrust)", "Barra e banco"], ["Elevação pélvica na máquina", "Máquina"], ["Ponte de glúteo com halter", "Halter"], ["Elevação pélvica unilateral", "Banco"], ["Glúteo no cabo (coice)", "Polia"], ["Glúteo na máquina (coice)", "Máquina"], ["Cadeira abdutora", "Máquina"]] },
   { id: "panturrilha", nome: "panturrilha", musc: "Panturrilhas", ops: [
-    ["Panturrilha em pé na máquina", "Máquina"], ["Panturrilha sentado", "Máquina"], ["Panturrilha no leg press", "Máquina"], ["Panturrilha em pé", "Halteres ou Smith"], ["Panturrilha unilateral no degrau", "Degrau"]] },
+    ["Panturrilha em pé na máquina", "Máquina"], ["Panturrilha sentado", "Máquina"], ["Panturrilha no leg press", "Máquina"], ["Panturrilha em pé", "Halteres ou Smith"], ["Panturrilha unilateral no degrau", "Degrau"], ["Panturrilha no Smith", "Smith"]] },
   { id: "core", nome: "abdômen", musc: "Abdômen e core", ops: [
     ["Abdominal no solo", "Colchonete"], ["Abdominal na polia ajoelhado", "Polia"], ["Abdominal na máquina", "Máquina"], ["Prancha", "Sem aparelho"], ["Roda abdominal", "Roda"],
     ["Elevação de pernas na barra", "Barra fixa"], ["Elevação de pernas deitado", "Colchonete"]] },
