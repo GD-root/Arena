@@ -2,6 +2,16 @@
    Cada número tem duas imagens: -1 é o início do movimento, -2 é o fim.
    "0107:2" quer dizer uma imagem só (a 2), para exercícios em que se segura a posição. */
 export const ILUS = {
+"Cadeira adutora": "0157",
+"Agachamento sumô com halter": "0152",
+"Cadeira flexo-extensora (lado da extensão)": "0142",
+"Cadeira flexo-extensora (lado da flexão)": "0119",
+"Puxada com remada (pulley com banco)": "0093",
+"Mergulho assistido no graviton": "0171",
+"Remada unilateral articulada (Hammer)": "0024",
+"Leg press horizontal (sentado)": "0127",
+"Glúteo em pé na máquina (multi-hip)": "0112",
+"Abdução em pé na máquina (multi-hip)": "0156",
 "Glúteo no cabo (coice)": "0112",
 "Cadeira abdutora": "0156",
 "Supino articulado (Hammer)": "0066",
@@ -198,6 +208,11 @@ export const ILUS = {
 };
 /* imagem de uma variação parecida: o que muda em relação à imagem */
 export const PARECIDO = {
+"Mergulho assistido no graviton": "Mesmo mergulho da imagem, ajoelhado na plataforma do graviton, que ajuda a subir.",
+"Remada unilateral articulada (Hammer)": "Mesmo puxar com um braço da imagem, sentado na máquina articulada com o peito no apoio.",
+"Leg press horizontal (sentado)": "Mesmo empurrar da imagem, no leg press sentado (horizontal).",
+"Glúteo em pé na máquina (multi-hip)": "Mesmo chute para trás da imagem, de pé na máquina multi-hip.",
+"Abdução em pé na máquina (multi-hip)": "Mesmo abrir de perna da imagem, de pé na máquina multi-hip, uma perna de cada vez.",
 "Supino inclinado na máquina": "Mesmo empurrar inclinado da imagem, sentado na máquina com os pegadores.",
 "Barra fixa assistida (máquina ou elástico)": "Mesmo movimento da imagem, com a máquina ou o elástico ajudando a subir.",
 "Remada na máquina (articulada)": "Mesmo puxar da imagem, na máquina com o peito apoiado.",
