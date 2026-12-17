@@ -38,3 +38,22 @@ describe("academia", () => {
     }
   });
 });
+
+import { GRUPOS_ACADEMIA, GRUPOS_CASA, grupoDe } from "../src/academia-app/alternativas.js";
+describe("outras opções", () => {
+  it("todo exercício do plano tem outras opções do mesmo músculo", () => {
+    for (const [k, m] of Object.entries(BASE)) for (const n of Object.values(m.niveis)) for (const d of n.dias) for (const [nome] of d.ex) {
+      const g = grupoDe(nome, k);
+      expect(!!g, nome).toBe(true);
+      expect(g.ops.length, nome).toBeGreaterThan(2);
+    }
+  });
+  it("toda opção tem movimento explicado e desenho", () => {
+    for (const g of [...GRUPOS_ACADEMIA, ...GRUPOS_CASA]) for (const [nome, eq] of g.ops) {
+      const info = PROPRIO[nome] || FAM[familia(nome)];
+      expect(info && info.passos.length >= 2, nome).toBe(true);
+      expect(eq.length, nome).toBeGreaterThan(2);
+      if (!ILUS[nome]) expect(desenho(familia(nome))[0].length, nome).toBeGreaterThan(200);
+    }
+  });
+});

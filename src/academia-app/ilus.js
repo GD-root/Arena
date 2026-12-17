@@ -96,6 +96,9 @@ export const ILUS = {
 "Agachamento livre": "0122",
 "Barra explosiva (peito na barra)": "0087",
 "Flexão explosiva": "0077",
-"Pendurar na barra": "0087"
+"Pendurar na barra": "0087",
+"Rosca alternada": "0224",
+"Afundo alternado com halteres": "0115",
+"Supino fechado": "0042"
 };
 export const CREDITO = "Ilustrações: Everkinetic, CC BY-SA 4.0";

@@ -201,8 +201,11 @@ export const FAM = {
 
 /* do nome do exercício para a família do movimento */
 const REGRAS = [
+  /* variações que aparecem em "outras opções" */
+  [/pulldown/, "puxada"], [/crossover/, "crucifixo"], [/elevação posterior/, "facepull"], [/tríceps coice|tríceps na máquina/, "triceps"],
+  [/lenhador|rotação no cabo/, "giro"], [/caminhada com/, "fazendeiro"],
   [/bicicleta/, "bike"], [/tríceps na polia|tríceps na corda/, "triceps"], [/roda abdominal/, "roda"], [/rosca de punho|punho/, "punho"], [/rosca/, "rosca"],
-  [/giro russo|landmine rotacional|giro na barra/, "giro"], [/australiana/, "australiana"], [/remada baixa/, "remadaBaixa"], [/unilateral com|remada unilateral$/, "remadaUni"], [/remada com mochila/, "remadaMochila"], [/remada/, "remada"],
+  [/giro russo|landmine rotacional|giro na barra/, "giro"], [/australiana/, "australiana"], [/remada baixa/, "remadaBaixa"], [/remada unilateral|remada (no cabo|na polia) unilateral/, "remadaUni"], [/remada com mochila/, "remadaMochila"], [/remada/, "remada"],
   [/aterrissagem|agachamento com salto|saltitos|salto lateral/, "salto"], [/salto na caixa|par: agachamento/, "caixa"], [/goblet|frontal/, "goblet"],
   [/agachamento livre/, "agacha"], [/agachamento búlgaro|afundo búlgaro/, "bulgaro"], [/pistol|shrimp/, "pistol"], [/agachamento/, "agacha"],
   [/leg press/, "legpress"], [/extensora/, "extensora"], [/flexora/, "flexora"], [/panturrilha/, "panturrilha"],
