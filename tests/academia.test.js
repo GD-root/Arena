@@ -32,7 +32,7 @@ describe("academia", () => {
     }
   });
   it("as ilustrações citadas existem em public/academia/ilus", () => {
-    for (const id of new Set(Object.values(ILUS))) for (const k of [1, 2]) {
+    for (const id of new Set(Object.values(ILUS).map((v) => v.split(":")[0]))) for (const k of [1, 2]) {
       const arq = fileURLToPath(new URL(`../public/academia/ilus/${id}-${k}.png`, import.meta.url));
       expect(existsSync(arq), arq).toBe(true);
     }

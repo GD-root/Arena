@@ -1,6 +1,6 @@
 /* Academia do Arena: treinos de academia e de calistenia em três níveis, com o player de séries e descansos. */
 import { BASE, VOLTA_CALMA } from "./treinos.js";
-import { ILUS, CREDITO } from "./ilus.js";
+import { ILUS, CREDITO, PARECIDO } from "./ilus.js";
 import { FAM, PROPRIO, familia, desenho, enquadra, VIEW } from "./movimentos.js";
 import { grupoDe } from "./alternativas.js";
 
@@ -28,7 +28,11 @@ const nSeries = (sr) => parseInt(sr) || 3;
 const segs = (t) => { const m = String(t).match(/(\d+)\s*(min|s)/); return m ? (m[2] === "min" ? +m[1] * 60 : +m[1]) : 60; };
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const minutos = (exs) => Math.round(10 + 15 + exs.reduce((a, it) => a + nSeries(it[1]) * (45 + segs(it[2])), 0) / 60);
-const fig = (n, i) => ILUS[n] ? `<img src="ilus/${ILUS[n]}-${i}.png" alt="" loading="lazy">` : `<svg viewBox="${VIEW}" aria-hidden="true">${desenho(familia(n))[i - 1]}</svg>`;
+/* "0107:2" = uma imagem só (a de número 2); sem ilustração, o desenho a traço do app */
+const fig = (n, i) => { const il = ILUS[n]; if (!il) return `<svg viewBox="${VIEW}" aria-hidden="true">${desenho(familia(n))[i - 1]}</svg>`;
+  const [id, so] = il.split(":"); return `<img src="ilus/${id}-${so || i}.png" alt="" loading="lazy">`; };
+/* exercícios mostrados numa imagem só: segurar uma posição */
+const imagemUnica = (n) => SO1.has(n) || (ILUS[n] || "").includes(":") || (!ILUS[n] && ISO.has(familia(n)));
 const ajusta = (raiz) => $$("svg", raiz).forEach((s) => s.closest(".min,.fig") && enquadra(s));
 /* o treino sugerido é o seguinte ao último feito neste modo e nível */
 function sugerido() {
@@ -187,9 +191,10 @@ function janela(html, onclick) {
 function fechaJanela() { $("#janela").innerHTML = ""; document.body.style.overflow = ""; }
 
 function verMovimento(b, volta) {
-  const nome = b.dataset.ex, fam = familia(nome), info = PROPRIO[nome] || FAM[fam], il = ILUS[nome], parado = SO1.has(nome) || (!il && ISO.has(fam));
+  const nome = b.dataset.ex, fam = familia(nome), info = PROPRIO[nome] || FAM[fam], il = ILUS[nome], parado = imagemUnica(nome);
   janela(`<h4>${esc(nome)}</h4><small>${esc(b.dataset.mu)} · ${esc(b.dataset.sr)} · descanso ${esc(b.dataset.de)}</small>
     <div class="pares ${parado ? "so" : ""}"><figure><div class="fig">${fig(nome, 1)}</div><figcaption>${parado ? "Segure assim" : "Início"}</figcaption></figure>${parado ? "" : `<span aria-hidden="true">→</span><figure><div class="fig">${fig(nome, 2)}</div><figcaption>Fim</figcaption></figure>`}</div>
+    ${PARECIDO[nome] ? `<p class="parecido"><b>Imagem de um movimento parecido.</b> ${esc(PARECIDO[nome])}</p>` : ""}
     <p class="cred">${il ? CREDITO : "Desenho feito para o app"}</p>
     <ol class="passos">${info.passos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol><div class="cuid"><b>Cuidado:</b> ${esc(info.cuidado)}</div>${volta ? `<button class="fecha" data-j="volta" style="background:#222;color:var(--tx);margin-right:6px">← Outras opções</button>` : ""}`, volta ? (e) => { if (e.target.closest("[data-j=volta]")) volta(); } : null);
   $$("#janela .fig svg").forEach(enquadra);
@@ -321,9 +326,9 @@ function iniciar() {
     }
     const it = exs[e], nS = nSeries(it[1]), reps = it[1].replace(/^\d+\s*×\s*/, "");
     if (fase === "serie") {
-      pl.innerHTML = topoP() + `<div class="fig">${fig(it[0], quadro)}</div><span class="fase">Agora</span><h4>${esc(it[0])}</h4><div class="serie">Série ${s} de ${nS} · ${esc(reps)}</div><p class="dica">Descanso depois: ${esc(it[2])}</p><button class="grande" data-p="feita">Fiz a série ✓</button><button class="seg" data-p="troca">⇄ Aparelho ocupado? Trocar</button><button class="seg" data-p="pula" style="margin-top:0">Pular exercício</button>`;
+      pl.innerHTML = topoP() + `<div class="fig">${fig(it[0], quadro)}</div><span class="fase">Agora</span><h4>${esc(it[0])}</h4><div class="serie">Série ${s} de ${nS} · ${esc(reps)}</div>${PARECIDO[it[0]] ? `<p class="dica">${esc(PARECIDO[it[0]])}</p>` : ""}<p class="dica">Descanso depois: ${esc(it[2])}</p><button class="grande" data-p="feita">Fiz a série ✓</button><button class="seg" data-p="troca">⇄ Aparelho ocupado? Trocar</button><button class="seg" data-p="pula" style="margin-top:0">Pular exercício</button>`;
       ajusta(pl);
-      if (!SO1.has(it[0]) && !(!ILUS[it[0]] && ISO.has(familia(it[0]))))
+      if (!imagemUnica(it[0]))
         alt = setInterval(() => { quadro = quadro === 1 ? 2 : 1; const f = $(".fig", pl); if (f) { f.innerHTML = fig(it[0], quadro); ajusta(pl); } }, 1300);
     } else {
       const tot = segs(it[2]), prox = s <= nS ? it : exs[e + 1];
