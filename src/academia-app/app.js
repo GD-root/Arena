@@ -1,7 +1,8 @@
 /* Academia do Arena: treinos de academia e de calistenia em três níveis, com o player de séries e descansos. */
 import { BASE, VOLTA_CALMA } from "./treinos.js";
-import { ILUS, CREDITO } from "./ilus.js";
+import { ILUS, CREDITO, PARECIDO } from "./ilus.js";
 import { FAM, PROPRIO, familia, desenho, enquadra, VIEW } from "./movimentos.js";
+import { grupoDe } from "./alternativas.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -14,9 +15,9 @@ const LUPA = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 
 /* ---------- dados salvos ---------- */
 const CHAVE = "arena-academia";
-const st = Object.assign({ modo: "convencional", nivel: "iniciante", cor: "#c8ff2e", forma: "padrao", hist: [], meu: {} }, ler());
+const st = Object.assign({ modo: "convencional", nivel: "iniciante", cor: "#c8ff2e", forma: "padrao", hist: [], meu: {}, hoje: null }, ler());
 function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } }
-function salva() { try { localStorage.setItem(CHAVE, JSON.stringify({ modo: st.modo, nivel: st.nivel, cor: st.cor, forma: st.forma, hist: st.hist, meu: st.meu })); } catch (e) {} }
+function salva() { try { localStorage.setItem(CHAVE, JSON.stringify({ modo: st.modo, nivel: st.nivel, cor: st.cor, forma: st.forma, hist: st.hist, meu: st.meu, hoje: st.hoje })); } catch (e) {} }
 let aba = "hoje", dia = null, abertoAnel = null, mesCal = null, termo = "";
 
 /* ---------- utilidades ---------- */
@@ -27,7 +28,11 @@ const nSeries = (sr) => parseInt(sr) || 3;
 const segs = (t) => { const m = String(t).match(/(\d+)\s*(min|s)/); return m ? (m[2] === "min" ? +m[1] * 60 : +m[1]) : 60; };
 const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const minutos = (exs) => Math.round(10 + 15 + exs.reduce((a, it) => a + nSeries(it[1]) * (45 + segs(it[2])), 0) / 60);
-const fig = (n, i) => ILUS[n] ? `<img src="ilus/${ILUS[n]}-${i}.png" alt="" loading="lazy">` : `<svg viewBox="${VIEW}" aria-hidden="true">${desenho(familia(n))[i - 1]}</svg>`;
+/* "0107:2" = uma imagem só (a de número 2); sem ilustração, o desenho a traço do app */
+const fig = (n, i) => { const il = ILUS[n]; if (!il) return `<svg viewBox="${VIEW}" aria-hidden="true">${desenho(familia(n))[i - 1]}</svg>`;
+  const [id, so] = il.split(":"); return `<img src="ilus/${id}-${so || i}.png" alt="" loading="lazy">`; };
+/* exercícios mostrados numa imagem só: segurar uma posição */
+const imagemUnica = (n) => SO1.has(n) || (ILUS[n] || "").includes(":") || (!ILUS[n] && ISO.has(familia(n)));
 const ajusta = (raiz) => $$("svg", raiz).forEach((s) => s.closest(".min,.fig") && enquadra(s));
 /* o treino sugerido é o seguinte ao último feito neste modo e nível */
 function sugerido() {
@@ -44,6 +49,25 @@ function aplicaVisual() {
 }
 function avisaArena() { try { parent.postMessage({ academia: { aba, player: !$("#play").hidden } }, "*"); } catch (e) {} }
 
+/* ---------- trocas de hoje: aparelho ocupado, faz outro do mesmo músculo ---------- */
+const chaveDia = (D) => chaveMeu() + "|" + D.id;
+function trocasDe(D) { const h = st.hoje; return h && h.data === hojeISO() && h.k === chaveDia(D) ? h.t : {}; }
+/* a lista do dia já com as trocas: mantém séries e descanso do original */
+function exsDoDia(D) {
+  const t = trocasDe(D);
+  return D.ex.map((it, i) => { if (!t[i]) return it; const g = grupoDe(it[0], st.modo); return [t[i], it[1], it[2], g ? g.musc : it[3], it[0]]; });
+}
+function trocaHoje(D, i, nome) {
+  if (!st.hoje || st.hoje.data !== hojeISO() || st.hoje.k !== chaveDia(D)) st.hoje = { data: hojeISO(), k: chaveDia(D), t: {} };
+  if (nome === D.ex[i][0]) delete st.hoje.t[i]; else st.hoje.t[i] = nome;
+  salva();
+}
+function trocaSempre(D, i, nome) {
+  const ds = JSON.parse(JSON.stringify(diasDe())), k = ds.findIndex((d) => d.id === D.id), g = grupoDe(nome, st.modo);
+  ds[k].ex[i] = [nome, ds[k].ex[i][1], ds[k].ex[i][2], g ? g.musc : ds[k].ex[i][3]];
+  st.meu[chaveMeu()] = ds; if (st.hoje && st.hoje.k === chaveDia(D)) delete st.hoje.t[i]; salva();
+}
+
 /* ---------- telas ---------- */
 function topo(comVoltar) {
   return `<div class="topo">${comVoltar ? `<button class="voltar" data-a="arena">← Arena</button>` : "<span></span>"}<button class="pincel" data-a="visual" aria-label="Personalizar cores e botões"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/></svg></button></div>
@@ -54,11 +78,12 @@ const seletores = () => {
   return `<div class="modo" role="group" aria-label="Modalidade">${MODOS.map(([k, n]) => `<button data-a="modo" data-k="${k}" aria-pressed="${k === st.modo}">${n}</button>`).join("")}</div>
   <div class="niv" role="group" aria-label="Nível">${NIV.map(([k, n], i) => `<button data-a="niv" data-k="${k}" aria-pressed="${k === st.nivel}" class="${i < ni ? "ant" : ""}">${n}</button>`).join("")}</div>`;
 };
+const itemHoje = (it, i) => `<li><span class="min">${fig(it[0], 2)}</span><div><b>${esc(it[0])}</b><em>${esc(it[1])}</em> <small>· descanso ${esc(it[2])}</small>${it[4] ? `<span class="trocado">trocado hoje · era ${esc(it[4])} <button data-a="desfaz" data-i="${i}">desfazer</button></span>` : ""}<button class="opc" data-a="opcoes" data-i="${i}">⇄ Outras opções</button></div><button class="lupa" data-a="ver" data-ex="${esc(it[0])}" data-sr="${esc(it[1])}" data-de="${esc(it[2])}" data-mu="${esc(it[3])}" aria-label="Ver o movimento de ${esc(it[0])}">${LUPA}</button></li>`;
 const item = (it) => `<li><span class="min">${fig(it[0], 2)}</span><div><b>${esc(it[0])}</b><em>${esc(it[1])}</em> <small>· descanso ${esc(it[2])}</small></div><button class="lupa" data-a="ver" data-ex="${esc(it[0])}" data-sr="${esc(it[1])}" data-de="${esc(it[2])}" data-mu="${esc(it[3])}" aria-label="Ver o movimento de ${esc(it[0])}">${LUPA}</button></li>`;
 
 function telaHoje() {
   const ds = diasDe(); if (dia == null || dia >= ds.length) dia = sugerido();
-  const D = ds[dia], exs = D.ex, nS = exs.reduce((a, it) => a + nSeries(it[1]), 0), min = minutos(exs);
+  const D = ds[dia], exs = exsDoDia(D), nS = exs.reduce((a, it) => a + nSeries(it[1]), 0), min = minutos(exs);
   const feitoHoje = st.hist.some((h) => h.data === hojeISO() && h.modo === st.modo && h.nivel === st.nivel && h.dia === D.id);
   const anel = (txt, p) => `<i style="background:radial-gradient(var(--p1) 60%,transparent 61%),conic-gradient(var(--ac) 0 ${p}%,#262626 0)">${txt}</i>`;
   const ab = (k) => `aria-expanded="${abertoAnel === k}"`;
@@ -74,7 +99,7 @@ function telaHoje() {
   <div class="dias" role="group" aria-label="Treino do dia">${ds.map((d, i) => `<button data-a="dia" data-i="${i}" aria-pressed="${i === dia}" class="${st.hist.some((h) => h.data === hojeISO() && h.modo === st.modo && h.nivel === st.nivel && h.dia === d.id) ? "feito" : ""}">${esc(d.id)}</button>`).join("")}</div>
   ${st.meu[chaveMeu()] ? `<p class="aviso">Este é o <b>seu treino personalizado</b>. Para voltar ao original, vá em Plano.</p>` : ""}
   <div class="extra"><b>Aquecimento</b><span>${esc(plano().aquecimento)}</span></div>
-  <ul class="lista">${exs.map(item).join("")}</ul>
+  <ul class="lista">${exs.map(itemHoje).join("")}</ul>
   <div class="extra"><b>Volta à calma</b><span>${esc(VOLTA_CALMA)}</span></div>
   <p class="sub" style="margin-top:14px">Toque no ▶ embaixo para começar.</p>`;
 }
@@ -165,12 +190,13 @@ function janela(html, onclick) {
 }
 function fechaJanela() { $("#janela").innerHTML = ""; document.body.style.overflow = ""; }
 
-function verMovimento(b) {
-  const nome = b.dataset.ex, fam = familia(nome), info = PROPRIO[nome] || FAM[fam], il = ILUS[nome], parado = SO1.has(nome) || (!il && ISO.has(fam));
+function verMovimento(b, volta) {
+  const nome = b.dataset.ex, fam = familia(nome), info = PROPRIO[nome] || FAM[fam], il = ILUS[nome], parado = imagemUnica(nome);
   janela(`<h4>${esc(nome)}</h4><small>${esc(b.dataset.mu)} · ${esc(b.dataset.sr)} · descanso ${esc(b.dataset.de)}</small>
     <div class="pares ${parado ? "so" : ""}"><figure><div class="fig">${fig(nome, 1)}</div><figcaption>${parado ? "Segure assim" : "Início"}</figcaption></figure>${parado ? "" : `<span aria-hidden="true">→</span><figure><div class="fig">${fig(nome, 2)}</div><figcaption>Fim</figcaption></figure>`}</div>
+    ${PARECIDO[nome] ? `<p class="parecido"><b>Imagem de um movimento parecido.</b> ${esc(PARECIDO[nome])}</p>` : ""}
     <p class="cred">${il ? CREDITO : "Desenho feito para o app"}</p>
-    <ol class="passos">${info.passos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol><div class="cuid"><b>Cuidado:</b> ${esc(info.cuidado)}</div>`);
+    <ol class="passos">${info.passos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol><div class="cuid"><b>Cuidado:</b> ${esc(info.cuidado)}</div>${volta ? `<button class="fecha" data-j="volta" style="background:#222;color:var(--tx);margin-right:6px">← Outras opções</button>` : ""}`, volta ? (e) => { if (e.target.closest("[data-j=volta]")) volta(); } : null);
   $$("#janela .fig svg").forEach(enquadra);
 }
 function info() {
@@ -209,6 +235,26 @@ const LIVRES = new Set(["core", "antebraço"]);  // abdômen e antebraço cabem 
 /* o foco de cada dia sai dos exercícios do plano original */
 const focoDe = (d) => new Set(d.ex.map((it) => categoria(it[3])));
 function foraDoFoco(it, foco) { const c = categoria(it[3]); return !LIVRES.has(c) && !foco.has(c) ? c : null; }
+
+/* ---------- outras opções para um exercício ---------- */
+function opcoes(i, noPlayer) {
+  const ds = diasDe(), D = ds[dia], atual = exsDoDia(D)[i], orig = D.ex[i], g = grupoDe(orig[0], st.modo);
+  const noDia = new Set(exsDoDia(D).map((it) => it[0]));
+  const lista = g ? g.ops.filter((o) => o[0] !== atual[0] && (!noDia.has(o[0]) || o[0] === orig[0])) : [];
+  if (atual[0] !== orig[0] && !lista.some((o) => o[0] === orig[0])) lista.unshift([orig[0], "o do plano"]);
+  const card = ([n, eq]) => `<li><span class="min">${fig(n, 2)}</span><div><b>${esc(n)}</b><small class="eq">${esc(n === orig[0] ? "o original do plano" : eq)}</small>
+    <div class="usa"><button data-o="hoje" data-n="${esc(n)}">Usar hoje</button>${noPlayer ? "" : `<button data-o="sempre" data-n="${esc(n)}">Sempre</button>`}</div></div>
+    <button class="lupa" data-o="ver" data-n="${esc(n)}" aria-label="Ver o movimento de ${esc(n)}">${LUPA}</button></li>`;
+  janela(`<h4>Outras opções</h4><small>${esc(atual[0])}${g ? ` · ${esc(g.musc.toLowerCase())}` : ""}</small>
+    <p class="sub" style="margin:8px 0 0">Aparelho ocupado ou sem o equipamento? Estes trabalham o mesmo músculo. As séries e o descanso continuam os mesmos.</p>
+    ${lista.length ? `<ul class="lista alt">${lista.map(card).join("")}</ul>` : `<p class="vazio">Ainda não há outras opções para este exercício.</p>`}
+    ${noPlayer ? "" : `<p class="cred" style="margin-top:8px">"Usar hoje" vale só para o treino de hoje. "Sempre" troca no seu plano.</p>`}`, (e) => {
+    const b = e.target.closest("[data-o]"); if (!b) return; const n = b.dataset.n;
+    if (b.dataset.o === "ver") { const g2 = grupoDe(n, st.modo); return verMovimento({ dataset: { ex: n, mu: g2 ? g2.musc : orig[3], sr: orig[1], de: orig[2] } }, () => opcoes(i, noPlayer)); }
+    if (b.dataset.o === "hoje") trocaHoje(D, i, n); else trocaSempre(D, i, n);
+    fechaJanela(); if (noPlayer) noPlayer(n); else pinta();
+  });
+}
 
 /* ---------- personalizar um treino ---------- */
 function editar(i) {
@@ -265,7 +311,7 @@ let trava = null;
 async function acordado(on) { try { if (on && "wakeLock" in navigator) trava = await navigator.wakeLock.request("screen"); else if (trava) { trava.release(); trava = null; } } catch (e) {} }
 
 function iniciar() {
-  const ds = diasDe(); if (dia == null) dia = sugerido(); const D = ds[dia], exs = D.ex, pl = $("#play");
+  const ds = diasDe(); if (dia == null) dia = sugerido(); const D = ds[dia], exs = exsDoDia(D), pl = $("#play");
   ctx ||= (() => { try { return new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } })();
   let e = 0, s = 1, fase = "serie", resta = 0, tic = null, alt = null, quadro = 1, feitas = 0;
   const total = exs.reduce((a, it) => a + nSeries(it[1]), 0);
@@ -280,9 +326,9 @@ function iniciar() {
     }
     const it = exs[e], nS = nSeries(it[1]), reps = it[1].replace(/^\d+\s*×\s*/, "");
     if (fase === "serie") {
-      pl.innerHTML = topoP() + `<div class="fig">${fig(it[0], quadro)}</div><span class="fase">Agora</span><h4>${esc(it[0])}</h4><div class="serie">Série ${s} de ${nS} · ${esc(reps)}</div><p class="dica">Descanso depois: ${esc(it[2])}</p><button class="grande" data-p="feita">Fiz a série ✓</button><button class="seg" data-p="pula">Pular exercício</button>`;
+      pl.innerHTML = topoP() + `<div class="fig">${fig(it[0], quadro)}</div><span class="fase">Agora</span><h4>${esc(it[0])}</h4><div class="serie">Série ${s} de ${nS} · ${esc(reps)}</div>${PARECIDO[it[0]] ? `<p class="dica">${esc(PARECIDO[it[0]])}</p>` : ""}<p class="dica">Descanso depois: ${esc(it[2])}</p><button class="grande" data-p="feita">Fiz a série ✓</button><button class="seg" data-p="troca">⇄ Aparelho ocupado? Trocar</button><button class="seg" data-p="pula" style="margin-top:0">Pular exercício</button>`;
       ajusta(pl);
-      if (!SO1.has(it[0]) && !(!ILUS[it[0]] && ISO.has(familia(it[0]))))
+      if (!imagemUnica(it[0]))
         alt = setInterval(() => { quadro = quadro === 1 ? 2 : 1; const f = $(".fig", pl); if (f) { f.innerHTML = fig(it[0], quadro); ajusta(pl); } }, 1300);
     } else {
       const tot = segs(it[2]), prox = s <= nS ? it : exs[e + 1];
@@ -300,6 +346,7 @@ function iniciar() {
     else if (a === "feita") { feitas++; s++; if (s > nSeries(exs[e][1]) && e === exs.length - 1) { e++; desenha(); } else { fase = "desc"; resta = segs(exs[e][2]); desenha(); } }
     else if (a === "pronto") proximo();
     else if (a === "mais") resta += 15;
+    else if (a === "troca") { clearInterval(alt); const k = e; opcoes(k, (n) => { const g = grupoDe(n, st.modo); exs[k] = [n, exs[k][1], exs[k][2], g ? g.musc : exs[k][3]]; quadro = 1; desenha(); }); }
     else if (a === "pula") { e++; s = 1; fase = "serie"; quadro = 1; desenha(); }
   };
   let avisou = false;
@@ -319,6 +366,8 @@ document.addEventListener("click", (ev) => {
   else if (a === "dia") { dia = +b.dataset.i; abertoAnel = null; pinta(); }
   else if (a === "anel") { abertoAnel = abertoAnel === b.dataset.k ? null : b.dataset.k; pinta(); }
   else if (a === "ver") verMovimento(b);
+  else if (a === "opcoes") opcoes(+b.dataset.i);
+  else if (a === "desfaz") { const D = diasDe()[dia]; trocaHoje(D, +b.dataset.i, D.ex[+b.dataset.i][0]); pinta(); }
   else if (a === "info") info();
   else if (a === "visual") visual();
   else if (a === "editar") editar(+b.dataset.i);
