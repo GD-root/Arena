@@ -2,6 +2,15 @@
    Cada número tem duas imagens: -1 é o início do movimento, -2 é o fim.
    "0107:2" quer dizer uma imagem só (a 2), para exercícios em que se segura a posição. */
 export const ILUS = {
+"Rosca de punho com barra": "0220",
+"Rosca de punho com halteres": "0220",
+"Rosca de punho no cabo": "0220",
+"Rosca de punho com galão": "0220",
+"Bi-set: rosca de punho + extensão de punho": "0220",
+"Parada de mão na parede": "0075:1",
+"L-sit entre cadeiras": "0021:2",
+"Hollow hold (canoa)": "0021:1",
+"Hollow rock (canoa balançando)": "0021:1",
 "Cadeira adutora": "0157",
 "Agachamento sumô com halter": "0152",
 "Cadeira flexo-extensora (lado da extensão)": "0142",
@@ -208,6 +217,15 @@ export const ILUS = {
 };
 /* imagem de uma variação parecida: o que muda em relação à imagem */
 export const PARECIDO = {
+"Rosca de punho com barra": "Sentado como na imagem, mas com os dois antebraços apoiados nas coxas e a barra nas mãos, palmas para cima: só o punho sobe e desce.",
+"Rosca de punho com halteres": "Sentado como na imagem, mas com o antebraço apoiado na coxa e o punho para fora do joelho: só o punho sobe e desce.",
+"Rosca de punho no cabo": "Sentado como na imagem, de frente para a polia baixa, antebraços nas coxas: só o punho sobe e desce.",
+"Rosca de punho com galão": "Sentado como na imagem, segurando o galão pela alça com o antebraço na coxa: só o punho sobe e desce.",
+"Bi-set: rosca de punho + extensão de punho": "Sentado como na imagem, antebraços nas coxas: primeiro só o punho sobe com as palmas para cima; depois, sem descansar, com as palmas para baixo.",
+"Parada de mão na parede": "Mesmos braços esticados da imagem, mas de cabeça para baixo, com as mãos no chão e os pés apoiados na parede.",
+"L-sit entre cadeiras": "Mesmo L da imagem, mas sentado entre duas cadeiras, com os braços esticados tirando o quadril do chão.",
+"Hollow hold (canoa)": "Deitado como na imagem, tire os ombros e os pés uns 15 cm do chão e segure, com a lombar colada no chão.",
+"Hollow rock (canoa balançando)": "Na posição da canoa (ombros e pés fora do chão, lombar colada), balance para a frente e para trás sem desmanchar.",
 "Mergulho assistido no graviton": "Mesmo mergulho da imagem, ajoelhado na plataforma do graviton, que ajuda a subir.",
 "Remada unilateral articulada (Hammer)": "Mesmo puxar com um braço da imagem, sentado na máquina articulada com o peito no apoio.",
 "Leg press horizontal (sentado)": "Mesmo empurrar da imagem, no leg press sentado (horizontal).",

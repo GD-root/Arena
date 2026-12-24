@@ -41,7 +41,7 @@ export const GRUPOS_ACADEMIA = [
   { id: "extensora", nome: "frente da coxa", musc: "Quadríceps", ops: [
     ["Cadeira extensora", "Máquina"], ["Cadeira extensora (drop set na última)", "Máquina"], ["Leg press com pés baixos", "Máquina"], ["Agachamento goblet com halter", "Halter"], ["Afundo alternado com halteres", "Halteres"], ["Cadeira flexo-extensora (lado da extensão)", "Máquina"]] },
   { id: "flexora", nome: "posterior da coxa", musc: "Posterior da coxa", ops: [
-    ["Cadeira flexora", "Máquina"], ["Mesa flexora", "Máquina"], ["Flexora em pé unilateral", "Máquina"], ["Stiff com halteres", "Halteres"], ["Nordic curl", "Sem aparelho"], ["Cadeira flexo-extensora (lado da flexão)", "Máquina"]] },
+    ["Cadeira flexora", "Máquina"], ["Mesa flexora", "Máquina"], ["Flexora em pé unilateral", "Máquina"], ["Stiff com halteres", "Halteres"], ["Cadeira flexo-extensora (lado da flexão)", "Máquina"]] },
   { id: "stiff", nome: "dobradiça do quadril", musc: "Posterior da coxa e glúteos", ops: [
     ["Stiff com barra", "Barra"], ["Stiff com halteres", "Halteres"], ["Levantamento terra", "Barra"], ["Bom-dia com barra", "Barra"], ["Levantamento terra romeno no Smith", "Smith"], ["Mesa flexora", "Máquina"]] },
   { id: "unilateral", nome: "perna de cada vez", musc: "Coxas e glúteos", ops: [
@@ -79,8 +79,8 @@ export const GRUPOS_CASA = [
     ["Agachamento búlgaro com mochila", "Cadeira e mochila"], ["Subida na cadeira (step-up)", "Cadeira firme"], ["Cadeira na parede (isometria)", "Parede"], ["Pistol assistido (segurando no batente)", "Batente"],
     ["Pistol squat", "Nada"], ["Shrimp squat", "Nada"], ["Agachamento com salto", "Nada"]] },
   { id: "posteriorCasa", nome: "posterior e glúteo", musc: "Posterior da coxa e glúteos", ops: [
-    ["Ponte de glúteo", "Chão"], ["Ponte de glúteo unilateral", "Chão"], ["Ponte unilateral com pausa", "Chão"], ["Bom-dia com mochila", "Mochila"], ["Nordic curl, só a descida", "Sofá para prender os pés"],
-    ["Nordic curl", "Sofá para prender os pés"], ["Stiff unilateral com galão", "Galão de água"]] },
+    ["Ponte de glúteo", "Chão"], ["Ponte de glúteo unilateral", "Chão"], ["Ponte unilateral com pausa", "Chão"], ["Bom-dia com mochila", "Mochila"],
+    ["Stiff unilateral com galão", "Galão de água"]] },
   { id: "pantCasa", nome: "panturrilha", musc: "Panturrilhas", ops: [
     ["Panturrilha no degrau da escada", "Degrau"], ["Panturrilha unilateral no degrau", "Degrau"], ["Panturrilha no degrau", "Degrau"], ["Panturrilha unilateral com mochila", "Degrau e mochila"]] },
   { id: "coreCasa", nome: "abdômen", musc: "Abdômen e core", ops: [
