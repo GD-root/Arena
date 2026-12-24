@@ -196,7 +196,7 @@ export const BASE = {
             cardio: "Intervalado: 8 × (20 s burpee + 40 s descanso)" },
           { id: "D", nome: "Inferior B", ex: [
             ["Pistol assistido (segurando no batente)", "3×6 cada", "90 s", "Coxas e equilíbrio"],
-            ["Nordic curl, só a descida", "3×5", "90 s", "Posterior da coxa"],
+            ["Ponte unilateral com pausa", "3×10 cada", "60 s", "Posterior da coxa e glúteos"],
             ["Subida na cadeira (step-up)", "3×12 cada", "60 s", "Coxas e glúteos"],
             ["Cadeira na parede (isometria)", "3×40 s", "60 s", "Quadríceps"],
             ["Panturrilha no degrau", "4×20", "45 s", "Panturrilhas"],
@@ -204,7 +204,7 @@ export const BASE = {
             cardio: "15 min de escada ou bicicleta" }]
       },
       avancado: {
-        resumo: { freq: "5 dias por semana", divisao: "Empurrar, Puxar, Pernas, Habilidades e Pernas + core", series: "4 a 5 séries de 3 a 15 repetições", descanso: "60 s a 2 min", cardio: "HIIT de corda e burpee 2 vezes", progressao: "Habilidades novas (parada de mão, pistol, nordic completo) e mochila pesada." },
+        resumo: { freq: "5 dias por semana", divisao: "Empurrar, Puxar, Pernas, Habilidades e Pernas + core", series: "4 a 5 séries de 3 a 15 repetições", descanso: "60 s a 2 min", cardio: "HIIT de corda e burpee 2 vezes", progressao: "Habilidades novas (parada de mão e pistol) e mochila pesada." },
         aquecimento: "5 min de corda + mobilidade de punho, ombro e quadril + 2 séries leves",
         dias: [
           { id: "A", nome: "Empurrar", ex: [
@@ -224,7 +224,7 @@ export const BASE = {
           { id: "C", nome: "Pernas", ex: [
             ["Pistol squat", "4×5 cada", "2 min", "Coxas e equilíbrio"],
             ["Shrimp squat", "3×6 cada", "90 s", "Coxas e glúteos"],
-            ["Nordic curl", "3×5", "2 min", "Posterior da coxa"],
+            ["Stiff unilateral com galão", "4×8 cada", "90 s", "Posterior da coxa"],
             ["Agachamento com salto", "4×8", "60 s", "Explosão"],
             ["Panturrilha unilateral com mochila", "4×15 cada", "45 s", "Panturrilhas"]],
             cardio: "Sem cardio" },
